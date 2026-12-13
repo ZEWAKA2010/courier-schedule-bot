@@ -1,0 +1,42 @@
+name: Sync Courier Schedule
+
+on:
+  schedule:
+    # Запуск каждые 10 минут (время UTC; у GitHub cron может запускаться с задержкой)
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+    # Кнопка ручного запуска прямо в интерфейсе GitHub Actions
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install aiogram
+
+      - name: Run schedule sync
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          ADMIN_CHAT_ID: ${{ secrets.ADMIN_CHAT_ID }}
+        run: python sync_job.py
+
+      - name: Commit updated schedule_data.json if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add schedule_data.json
+          if ! git diff --staged --quiet; then
+            git commit -m "Update schedule_data.json"
+            git push
+          fi
