@@ -16,7 +16,7 @@
       "comment": "Тестовый заказ для проверки мини-приложения",
       "username": "@test_courier_user",
       "user_id": "998877665",
-      "integrated": false
+      "integrated": true
     }
   ]
 }
