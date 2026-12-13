@@ -1,21 +1,22 @@
 {
   "items": [
     {
-      "order_id": "7415",
+      "order_id": "7820",
       "date": "13.12",
-      "time": "12:30-13:30",
-      "sort_time": "12:30",
-      "metro": "Улица Академика Янгеля",
+      "time": "17:00–18:00",
+      "sort_time": "17:00",
+      "metro": "Домодедовская",
       "delivery_type": "Курьер, МКАД",
-      "total": "2700 руб.",
-      "courier_pay": "315.5 руб.",
+      "total": "2400 руб.",
+      "courier_pay": "350 руб.",
       "products": [
-        "PHOBIA x АНАРХИЯ x ANNIMA LOVE(70мг) (Вишнёвый лимонад) × 1 — 500 ₽"
+        "XROS 5 MINI · Silver × 1 — 1600 ₽",
+        "PHOBIA x АНАРХИЯ (70мг) · Лесные ягоды × 1 — 550 ₽"
       ],
-      "comment": "Нет",
-      "username": "@flwrget",
-      "user_id": "5005296600",
-      "integrated": true
+      "comment": "Тестовый заказ для проверки мини-приложения",
+      "username": "@test_courier_user",
+      "user_id": "998877665",
+      "integrated": false
     }
   ]
 }
